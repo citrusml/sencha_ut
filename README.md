@@ -46,7 +46,8 @@ git config core.quotepath false       # 日本語のファイル名をそのま�
 │   ├── css/style.css    # デザイン
 │   ├── js/
 │   │   ├── slideshow.js # トップページの写真の切り替え
-│   │   └── gallery.js   # 活動記録一覧の絞り込みとページ送り
+│   │   ├── gallery.js   # 活動記録一覧の絞り込みとページ送り
+│   │   └── old-url.js   # 404 ページで、古い .html の URL を今の URL へ移す
 │   └── images/
 │       ├── logos/       # ロゴ・SNSアイコン
 │       ├── posts/       # 記事ごとの画像
