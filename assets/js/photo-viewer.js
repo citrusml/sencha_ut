@@ -2,10 +2,10 @@
 //
 // - 対象は下の PHOTOS。記事と固定ページの写真は、class="photo-item" が付いていれば自動で対象になる
 // - 表示用の軽い写真（assets/thumbs/）は、拡大するときに元の写真（assets/images/ の同じ名前）に替える
-// - 記事カードの写真は対象にしない（押すと記事へ移るため）
+// - トップのいちばん上の大きな写真と、記事カードの写真（押すと記事へ移る）は対象にしない
 // - 画面のどこかを押すか、Esc キーか、スマホの「戻る」で閉じる（Esc と「戻る」はブラウザの <dialog> の機能）
 
-const PHOTOS = '.photo-item, .activity-photos img, .custom-top-img';
+const PHOTOS = '.photo-item, .activity-photos img';
 
 const viewer = document.createElement('dialog');
 viewer.className = 'photo-viewer';
