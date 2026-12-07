@@ -45,13 +45,13 @@ git config core.quotepath false       # 日本語のファイル名をそのま�
 ├── assets/
 │   ├── css/style.css    # デザイン
 │   ├── js/
-│   │   ├── slideshow.js # トップページの写真の切り替え
-│   │   ├── gallery.js   # 活動記録一覧の絞り込みとページ送り
-│   │   └── old-url.js   # 404 ページで、古い .html の URL を今の URL へ移す
+│   │   ├── photo-viewer.js  # 写真を押すと大きく表示する（トップ・固定ページ・記事）
+│   │   ├── gallery.js       # 活動記録一覧の絞り込みとページ送り
+│   │   └── old-url.js       # 404 ページで、古い .html の URL を今の URL へ移す
 │   └── images/
 │       ├── logos/       # ロゴ・SNSアイコン
 │       ├── posts/       # 記事ごとの画像
-│       ├── slide/       # トップページのスライド・行事写真
+│       ├── slide/       # トップページと行事の写真
 │       └── （直下）      # 固定ページ（about・join・新歓）だけで使う写真
 ├── index.html           # トップページ
 ├── about.md             # 煎茶道・薫風流について

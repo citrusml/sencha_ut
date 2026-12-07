@@ -6,9 +6,8 @@
     2. 基本
     3. 共通の部品（ヘッダー、フッター、ボタン、リンク、タグ、写真）
     4. 記事カード
-    5. スライドショー
-    6. ページごと（トップ、固定ページ、活動記録一覧、記事）
-    7. 「動きを減らす」設定への対応
+    5. ページごと（トップ、固定ページ、活動記録一覧、記事）
+    6. 「動きを減らす」設定への対応
 
   決まり
     - 色は 1 の変数を使う。色の値を直接書かない（影の黒 rgba(0, 0, 0, …) だけは別）
@@ -29,6 +28,7 @@
   --accent-strong: #556b2f; /* 濃いめの緑。ボタンとタグ、メニューの今いるページ（白や生成り色と組み合わせても読みやすい濃さ） */
   --accent-dark: #3d4c38;   /* 濃い抹茶色。目立たせる見出し、ボタンやタグに触れたとき */
   --white: #ffffff;
+  --overlay: rgba(0, 0, 0, 0.8); /* 写真を拡大したときの暗い背景 */
 
   --font-body: "Zen Maru Gothic", sans-serif;
   --font-heading: "Shippori Mincho", serif;
@@ -122,7 +122,7 @@ h3 {
   padding: 0.6rem 0;
   position: sticky; /* スクロールしても上に残す */
   top: 0;
-  z-index: 9999; /* スライドショーや、トップの右側の欄（sticky-top）より手前 */
+  z-index: 9999; /* トップの右側の欄（sticky-top）より手前 */
 }
 
 /* 左右の余白。576px 以上の分は HTML の px-sm-4 px-lg-5 */
@@ -345,6 +345,43 @@ footer {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* --- 写真の拡大表示（動きは assets/js/photo-viewer.js） --- */
+
+/* 拡大できる写真。印は photo-viewer.js が付ける */
+img[role="button"] {
+  cursor: zoom-in;
+}
+
+img[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.photo-viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 3.5rem 1rem 1rem; /* 上は閉じるボタンの分 */
+  background: var(--overlay);
+  border: 0;
+  cursor: zoom-out;
+}
+
+.photo-viewer .btn-close {
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-focus-shadow: 0 0 0 2px var(--white);
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.75rem;
+}
+
+/* 開いている間は、後ろのページを動かさない */
+html:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
 /* === 4. 記事カード（_includes/post-card.html） === */
 
 .post-card {
@@ -394,85 +431,7 @@ footer {
   }
 }
 
-/* === 5. スライドショー（動きは assets/js/slideshow.js） === */
-
-.slideshow {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  max-width: 800px;
-  aspect-ratio: 16 / 10;
-  border-radius: 8px;
-  user-select: none;
-  touch-action: pan-y pinch-zoom; /* 横のスワイプは写真の切り替えに使う */
-}
-
-/* 写真は重ねて置き、active が付いた1枚だけ見せる */
-.slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  z-index: 1;
-  transition: opacity 1500ms ease-in-out;
-}
-
-.slide.active {
-  opacity: 1;
-  z-index: 2;
-}
-
-.slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slideshow-dots {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0.6rem;
-  z-index: 3;
-}
-
-.slideshow-dots .dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin: 0 4px;
-  padding: 0;
-  background: color-mix(in srgb, var(--white) 60%, transparent);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.slideshow-dots .dot.active {
-  background: var(--white);
-}
-
-.slideshow:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.slideshow-dots .dot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@media (max-width: 575.98px) {
-  .slideshow-dots .dot {
-    width: 10px;
-    height: 10px;
-    margin: 0 5px;
-  }
-}
-
-/* === 6. ページごと === */
+/* === 5. ページごと === */
 
 /* --- トップ: いちばん上の大きな写真 --- */
 
@@ -516,12 +475,25 @@ footer {
   gap: 2rem;
 }
 
-.responsive-image {
-  position: relative;
+/* 写真は4枚まで。1枚目を大きく、2枚目からはその下に並べる */
+.activity-photos {
   flex: 1;
   min-width: 300px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.activity-photos img {
+  flex: 1 1 30%;
+  min-width: 0;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.activity-photos img:first-child {
+  flex-basis: 100%;
 }
 
 .responsive-text {
@@ -529,20 +501,16 @@ footer {
   min-width: 0;
 }
 
-/* タブレット以下: 写真を上、文章を下に。写真が低くなりすぎないようにする */
+/* タブレット以下: 写真を上、文章を下に */
 @media (max-width: 991.98px) {
   .responsive-section {
     flex-direction: column;
   }
 
-  .responsive-image {
-    min-width: auto;
+  .activity-photos {
+    flex: none;
+    min-width: 0;
     width: 100%;
-    min-height: 250px;
-  }
-
-  .responsive-image .slideshow {
-    min-height: 250px;
   }
 
   .responsive-text {
@@ -693,7 +661,7 @@ footer {
   max-width: 100%;
 }
 
-/* === 7. 「動きを減らす」設定への対応 === */
+/* === 6. 「動きを減らす」設定への対応 === */
 
 @media (prefers-reduced-motion: reduce) {
   .top-image {
@@ -701,7 +669,6 @@ footer {
     animation: none;
   }
 
-  .slide,
   .post-card,
   .post-card-thumb img,
   .sidebar-post-link,
