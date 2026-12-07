@@ -18,7 +18,9 @@ function open(photo) {
   const largePhoto = new Image();
   largePhoto.src = photo.src.replace('/assets/thumbs/', '/assets/images/');
   largePhoto.alt = photo.alt;
-  largePhoto.style.setProperty('--ratio', photo.naturalWidth / photo.naturalHeight);
+  const setRatio = image => largePhoto.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+  if (photo.naturalWidth) setRatio(photo);
+  else largePhoto.onload = () => setRatio(largePhoto); // 押した写真がまだ届いていないとき
   largePhoto.style.backgroundImage = `url("${photo.src}")`; // 元の写真を読み込む間は、押した写真を出しておく
 
   viewer.querySelector('img')?.remove(); // 前に開いた写真
