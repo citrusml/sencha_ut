@@ -66,7 +66,7 @@ git switch -c post-YYYY-MM-DD origin/main
 
 - `bundle exec jekyll build` がエラーなしで終わることを確かめる。
 - プレビューで記事を表示する。
-  - `preview_start` で `jekyll` を起動し、`/YYYY/MM/DD/スラッグ.html` を開く。
+  - `preview_start` で `jekyll` を起動し、`/YYYY/MM/DD/スラッグ/` を開く。
   - 4000 番ポートでサーバーがすでに動いていることがある。その場合は、そのサーバーで記事の URL を開く（自動更新つきで同じフォルダを見ている）。
   - 本文は `get_page_text` で、写真はスクリーンショットで確かめる。
 - ユーザーが自分で文面を直せるように、記事ファイルをファイルのペインで開く（`show_pane` の `file`）。

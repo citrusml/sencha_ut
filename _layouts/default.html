@@ -61,10 +61,9 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 pt-2">
           {% comment %} メニューの項目は _config.yml の nav に書く。いま開いているページの項目には印（aria-current）を付ける {% endcomment %}
-          {% assign current_url = page.url | replace: '.html', '' %}
           {% for item in site.nav %}
           <li class="nav-item">
-            <a class="nav-link{% if current_url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}"{% if current_url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+            <a class="nav-link{% if page.url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
           </li>
           {% endfor %}
         </ul>
