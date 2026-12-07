@@ -42,9 +42,9 @@ image: "/assets/images/slide/slide01.jpg"
 
 <div class="row my-3 g-2 text-center">
   <div class="col-md-6">
-    <img src="{{ '/assets/images/お茶の種類1.jpg' | relative_url }}" alt="お茶の種類1" class="photo-item">
+    <img src="{{ '/assets/images/お茶の種類1.jpg' | relative_url }}" alt="基本的なお茶（玉露、煎茶）" class="photo-item">
   </div>
   <div class="col-md-6">
-    <img src="{{ '/assets/images/お茶の種類2.jpg' | relative_url }}" alt="お茶の種類2" class="photo-item">
+    <img src="{{ '/assets/images/お茶の種類2.jpg' | relative_url }}" alt="四季折々のお茶（桜茶、冷茶、菊茶、大福茶）" class="photo-item">
   </div>
 </div>

@@ -25,8 +25,8 @@
   --color-bg: #fcfaf2;      /* 生成り色。ページの地 */
   --color-text: #4a4a4a;    /* 本文 */
   --color-border: #e0dcd0;  /* 罫線、枠 */
-  --accent: #6e8e59;        /* 明るい緑。線や枠、メニューやリンクに触れたときの色 */
-  --accent-strong: #556b2f; /* 濃いめの緑。ボタンとタグ（白と組み合わせても読みやすい濃さ） */
+  --accent: #6e8e59;        /* 明るい緑。線や枠、リンクに触れたときの色 */
+  --accent-strong: #556b2f; /* 濃いめの緑。ボタンとタグ、メニューの今いるページ（白や生成り色と組み合わせても読みやすい濃さ） */
   --accent-dark: #3d4c38;   /* 濃い抹茶色。目立たせる見出し、ボタンやタグに触れたとき */
   --white: #ffffff;
 
@@ -97,6 +97,7 @@ h3 {
 /* キーボードで操作したときの、選択中の枠 */
 .navbar-brand:focus-visible,
 .nav-link:focus-visible,
+.navbar-toggler:focus-visible,
 .btn-primary:focus-visible,
 .pagination-btn:focus-visible,
 .stretched-link:focus-visible {
@@ -112,8 +113,8 @@ h3 {
 
 .navbar {
   --bs-navbar-color: var(--color-text);
-  --bs-navbar-hover-color: var(--accent);
-  --bs-navbar-active-color: var(--accent);
+  --bs-navbar-hover-color: var(--accent-strong);
+  --bs-navbar-active-color: var(--accent-strong);
   --bs-navbar-brand-color: var(--color-text);
   --bs-navbar-brand-hover-color: var(--color-text);
   background-color: var(--color-bg);
