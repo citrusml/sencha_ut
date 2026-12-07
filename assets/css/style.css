@@ -349,7 +349,7 @@ footer {
 
 /* 拡大できる写真。印は photo-viewer.js が付ける */
 img[role="button"] {
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 img[role="button"]:focus-visible {
@@ -365,7 +365,18 @@ img[role="button"]:focus-visible {
   padding: 3.5rem 1rem 1rem; /* 上は閉じるボタンの分 */
   background: var(--overlay);
   border: 0;
-  cursor: zoom-out;
+  container-type: size; /* 下の cqw と cqh を、余白を除いた画面の幅と高さにする */
+}
+
+.photo-viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+/* 縦横比を保ったまま、画面に収まるいちばん大きな幅にする（--ratio は photo-viewer.js が入れる） */
+.photo-viewer img {
+  width: min(100cqw, 100cqh * var(--ratio));
+  border-radius: 8px;
 }
 
 .photo-viewer .btn-close {

@@ -11,7 +11,7 @@ viewer.className = 'photo-viewer';
 viewer.setAttribute('aria-label', '写真の拡大表示');
 viewer.innerHTML = `
   <button type="button" class="btn-close btn-close-white" aria-label="閉じる"></button>
-  <img class="d-block w-100 h-100 object-fit-contain" alt="">
+  <img alt="">
 `;
 viewer.addEventListener('click', () => viewer.close());
 document.body.append(viewer);
@@ -21,6 +21,7 @@ const largePhoto = viewer.querySelector('img');
 function open(photo) {
   largePhoto.src = photo.src;
   largePhoto.alt = photo.alt;
+  largePhoto.style.setProperty('--ratio', photo.naturalWidth / photo.naturalHeight);
   viewer.showModal();
 }
 
