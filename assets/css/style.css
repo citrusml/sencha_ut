@@ -376,6 +376,8 @@ img[role="button"]:focus-visible {
 /* 縦横比を保ったまま、画面に収まるいちばん大きな幅にする（--ratio は photo-viewer.js が入れる） */
 .photo-viewer img {
   width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  background-size: cover;
   border-radius: 8px;
 }
 

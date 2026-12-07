@@ -1,6 +1,7 @@
 // 写真の拡大表示。写真を押すと、暗い背景の上に画面いっぱいに出す。
 //
 // - 対象は下の PHOTOS。記事と固定ページの写真は、class="photo-item" が付いていれば自動で対象になる
+// - 表示用の軽い写真（assets/thumbs/）は、拡大するときに元の写真（assets/images/ の同じ名前）に替える
 // - 記事カードの写真は対象にしない（押すと記事へ移るため）
 // - 画面のどこかを押すか、Esc キーか、スマホの「戻る」で閉じる（Esc と「戻る」はブラウザの <dialog> の機能）
 
@@ -9,19 +10,19 @@ const PHOTOS = '.photo-item, .activity-photos img, .custom-top-img';
 const viewer = document.createElement('dialog');
 viewer.className = 'photo-viewer';
 viewer.setAttribute('aria-label', '写真の拡大表示');
-viewer.innerHTML = `
-  <button type="button" class="btn-close btn-close-white" aria-label="閉じる"></button>
-  <img alt="">
-`;
+viewer.innerHTML = '<button type="button" class="btn-close btn-close-white" aria-label="閉じる"></button>';
 viewer.addEventListener('click', () => viewer.close());
 document.body.append(viewer);
 
-const largePhoto = viewer.querySelector('img');
-
 function open(photo) {
-  largePhoto.src = photo.src;
+  const largePhoto = new Image();
+  largePhoto.src = photo.src.replace('/assets/thumbs/', '/assets/images/');
   largePhoto.alt = photo.alt;
   largePhoto.style.setProperty('--ratio', photo.naturalWidth / photo.naturalHeight);
+  largePhoto.style.backgroundImage = `url("${photo.src}")`; // 元の写真を読み込む間は、押した写真を出しておく
+
+  viewer.querySelector('img')?.remove(); // 前に開いた写真
+  viewer.append(largePhoto);
   viewer.showModal();
 }
 
