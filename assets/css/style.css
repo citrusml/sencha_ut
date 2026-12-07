@@ -97,6 +97,7 @@ h3 {
 /* キーボードで操作したときの、選択中の枠 */
 .navbar-brand:focus-visible,
 .nav-link:focus-visible,
+.navbar-toggler:focus-visible,
 .btn-primary:focus-visible,
 .pagination-btn:focus-visible,
 .stretched-link:focus-visible {
