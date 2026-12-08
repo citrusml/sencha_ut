@@ -471,6 +471,7 @@ html:has(.photo-viewer[open]) {
 @media (max-width: 575.98px) {
   .custom-top-img {
     height: 85vh;
+    object-position: 45% center; /* 人形の顔と文字の両方が入る位置 */
   }
 }
 

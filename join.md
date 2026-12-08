@@ -36,7 +36,7 @@ image: "/assets/images/slide/slide01.jpg"
 </ul>
 
 <div class="text-center my-4">
-  <img src="{{ '/assets/images/お道具.jpg' | relative_url }}" alt="煎茶道具一式" class="photo-item">
+  <img src="{{ '/assets/images/お道具.jpg' | relative_url }}" alt="煎茶道具一式" class="photo-item" width="960" height="720" loading="lazy">
   <p class="text-body-secondary small mt-2">煎茶道具一式</p>
 </div>
 

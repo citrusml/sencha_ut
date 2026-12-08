@@ -48,7 +48,7 @@
 - 2か所以上に出てくる部品は `_includes/` に置く。記事カードは `post-card.html`、タグは `tag-chip.html` を必ず使う（同じものを別の形で書き直さない。トップの「最新の活動記録」だけは、幅の狭い欄に合わせた別の形にしてある）
 - 記事の一覧やカードに出す写真は、記事の `image`（1枚）を使う
 - カードなど幅 400px 以下で出す写真は、パスに `| thumbnail` を付ける（`{{ post.image | thumbnail | relative_url }}`）。ビルドのときに縮小版が自動で作られる（`_plugins/thumbnail.rb`）。縮小版を手で作ってリポジトリに置かない
-- 固定ページの本文に写真を足すときは `class="photo-item"` を付ける。押すと大きく表示される（`photo-viewer.js`）
+- 固定ページの本文に写真を足すときは `class="photo-item"` を付ける。押すと大きく表示される（`photo-viewer.js`）。写真ファイルの大きさ（`width` と `height`）と `loading="lazy"` も書く。大きさがないと、写真が出たときに下の文章がずれる
 - ヘッダーのメニューの項目は `_config.yml` の `nav` に書く
 - サイト内のページへのリンクは末尾を `/` にする（`/about/`。`/about` や `/about.html` と書かない）
 - タグ別の一覧ページを足すときは、`shinkan.md` と同じ形（`layout: tag_landing` と `tag_name`）のファイルを足す。タグのリンク先は自動で切り替わる
