@@ -45,6 +45,12 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true # bundle install（Gemfile.lock どおり）とキャッシュ
 
+      - name: Install ImageMagick
+        # カードなどに出す写真の縮小版を作るのに使う（_plugins/thumbnail.rb）
+        # 入らなくても元の写真で公開できるので、ジョブは失敗にしない
+        continue-on-error: true
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick
+
       - name: Build with Jekyll
         run: bundle exec jekyll build
         env:

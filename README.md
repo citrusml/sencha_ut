@@ -11,7 +11,7 @@ bundle install                          # 初回のみ
 bundle exec jekyll serve --livereload   # http://127.0.0.1:4000/ で確認
 ```
 
-ファイルを保存するとページが自動で更新されます。`_config.yml` を変えたときだけ再起動が必要です。下書き（`_drafts/`）も表示するときは `--drafts` を付けます。
+ファイルを保存するとページが自動で更新されます。`_config.yml` か `_plugins/` を変えたときだけ再起動が必要です。下書き（`_drafts/`）も表示するときは `--drafts` を付けます。
 
 ## 最初に一度だけする設定
 
@@ -40,6 +40,8 @@ git config core.quotepath false       # 日本語のファイル名をそのま�
 ├── _includes/           # 複数のページで使う部品
 │   ├── post-card.html   # 記事カード（活動記録一覧・タグ別の一覧）
 │   └── tag-chip.html    # タグ1個（リンク先もここで決める）
+├── _plugins/
+│   └── thumbnail.rb     # カードなどに小さく出す写真の縮小版を、ビルドのときに自動で作る
 ├── _posts/              # 活動記録の記事（YYYY-MM-DD-英数字.md）
 ├── _drafts/             # 下書き・記事テンプレート（公開されない）
 ├── assets/
@@ -48,12 +50,11 @@ git config core.quotepath false       # 日本語のファイル名をそのま�
 │   │   ├── photo-viewer.js  # 写真を押すと大きく表示する（トップ・固定ページ・記事）
 │   │   ├── gallery.js       # 活動記録一覧の絞り込みとページ送り
 │   │   └── old-url.js       # 404 ページで、古い .html の URL を今の URL へ移す
-│   ├── images/
-│   │   ├── logos/       # ロゴ・SNSアイコン
-│   │   ├── posts/       # 記事ごとの画像
-│   │   ├── slide/       # トップページと行事の写真
-│   │   └── （直下）      # 固定ページ（about・join・新歓）だけで使う写真
-│   └── thumbs/slide/    # トップの「活動内容」に出す軽い写真（images/slide/ の写真を縮小したもの）
+│   └── images/
+│       ├── logos/       # ロゴ・SNSアイコン
+│       ├── posts/       # 記事ごとの画像
+│       ├── slide/       # トップページと行事の写真
+│       └── （直下）      # 固定ページ（about・join・新歓）だけで使う写真
 ├── index.html           # トップページ
 ├── about.md             # 煎茶道・薫風流について
 ├── join.md              # 入会案内
@@ -103,13 +104,7 @@ perl tools/strip_metadata.pl strip assets/images/posts/YYYY-MM-DD.jpg
 
 リポジトリは公開されているので、一度コミットした写真は、あとで消しても履歴から誰でも取り出せます。縮小や編集のあとにもう一度確認してください（書き出しでメタデータが付き直すことがあります）。
 
-**3. トップの「活動内容」の写真だけ、表示用の軽い写真も作る。** ページには `thumbs` の写真を出し、押したときに `images` の同じ名前の写真を大きく出します。作ったら、2 と同じように位置情報などを確認します。
-
-```bash
-magick assets/images/slide/写真.jpg -resize "800x800>" -quality 80 assets/thumbs/slide/写真.jpg
-```
-
-`index.html` には `/assets/thumbs/slide/写真.jpg` と書きます。写真を差し替えたり消したりするときは、両方のファイルを直します。
+活動記録のカードやトップの「活動内容」に小さく出す写真は、ビルドのときに軽い縮小版が自動で作られます。縮小版を自分で用意する必要はなく、写真を差し替えれば縮小版も替わります。ImageMagick が入っていないパソコンでは、プレビューに警告が出て、縮小版の代わりに元の写真が表示されます。
 
 ## 年度が替わったら直すところ
 

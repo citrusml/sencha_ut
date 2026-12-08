@@ -1,12 +1,12 @@
 {%- comment -%}
   記事カード。活動記録一覧（gallery.html）とタグ別の一覧（_layouts/tag_landing.html）で使う。
   使い方: {% include post-card.html post=post %}
-  写真は記事の image（1枚）。画面の上のほうに出るカードは eager=true を付けると、写真をすぐ読み込む。
+  写真は記事の image（1枚）の縮小版。画面の上のほうに出るカードは eager=true を付けると、写真をすぐ読み込む。
 {%- endcomment -%}
 <article class="card h-100 post-card">
   {% if include.post.image %}
   <div class="post-card-thumb">
-    <img src="{{ include.post.image | relative_url }}" alt="{{ include.post.title | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+    <img src="{{ include.post.image | thumbnail | relative_url }}" alt="{{ include.post.title | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
   </div>
   {% endif %}
   <div class="card-body">
