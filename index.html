@@ -4,8 +4,10 @@ description: 東京大学薫風流煎茶同好会の公式サイトです。東�
 image: "/assets/images/slide/slide01.jpg"
 ---
 
-<div class="top-image text-center mt-2 mb-5 px-3">
-  <img src="{{ '/assets/images/slide/slide01.jpg' | relative_url }}" alt="そうだ お茶を 飲もう。" class="img-fluid shadow-sm custom-top-img" />
+{% comment %} 文字は写真の上に重ねている。共有カードなどに使う slide01.jpg は、同じ文字を写真に入れたもの {% endcomment %}
+<div class="top-image position-relative text-center mt-2 mb-5 px-3">
+  <img src="{{ '/assets/images/slide/slide01-notext.jpg' | relative_url }}" alt="" class="img-fluid shadow-sm custom-top-img" />
+  <p class="top-copy position-absolute start-50 translate-middle-x text-start m-0">そうだ<br>お茶を<br>飲もう。</p>
 </div>
 
 <div class="container my-5 px-4 max-width-1400">
@@ -86,7 +88,7 @@ image: "/assets/images/slide/slide01.jpg"
             <div class="activity-photos">
               <img src="{{ "/assets/images/slide/お稽古の様子2.jpg" | thumbnail | relative_url }}" alt="普段のお稽古1" loading="lazy">
               <img src="{{ "/assets/images/slide/お稽古の様子3.jpg" | thumbnail | relative_url }}" alt="普段のお稽古2" loading="lazy">
-              <img src="{{ "/assets/images/slide/お稽古の様子.jpg" | thumbnail | relative_url }}" alt="普段のお稽古3" loading="lazy">
+              <img src="{{ "/assets/images/posts/2025-12-04_2.jpg" | thumbnail | relative_url }}" alt="普段のお稽古3" loading="lazy">
             </div>
             <div class="responsive-text">
               <h3 class="h5 color-accent-dark mb-3">普段のお稽古</h3>

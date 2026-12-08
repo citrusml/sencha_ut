@@ -471,6 +471,25 @@ html:has(.photo-viewer[open]) {
 @media (max-width: 575.98px) {
   .custom-top-img {
     height: 85vh;
+    object-position: 46% center; /* 人形の顔が入り、文字と重ならない位置 */
+  }
+}
+
+/* 写真の上に縦書きで重ねる文字 */
+.top-copy {
+  top: 33%;
+  writing-mode: vertical-rl;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 575.98px) {
+  .top-copy {
+    font-size: min(9.4vw, 2.3rem); /* 幅の狭いスマホで、文字が人形の顔に重ならない大きさ */
   }
 }
 

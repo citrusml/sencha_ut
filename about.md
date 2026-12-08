@@ -19,10 +19,10 @@ image: "/assets/images/slide/slide01.jpg"
 
 <div class="row my-3 g-2 text-center">
   <div class="col-md-6">
-    <img src="{{ '/assets/images/slide/お稽古の様子2.jpg' | relative_url }}" alt="お稽古の様子（急須）" class="photo-item">
+    <img src="{{ '/assets/images/slide/お稽古の様子2.jpg' | relative_url }}" alt="お稽古の様子（急須）" class="photo-item" width="1574" height="1180" loading="lazy">
   </div>
   <div class="col-md-6">
-    <img src="{{ '/assets/images/slide/お稽古の様子3.jpg' | relative_url }}" alt="お稽古の様子（茶碗）" class="photo-item">
+    <img src="{{ '/assets/images/slide/お稽古の様子3.jpg' | relative_url }}" alt="お稽古の様子（茶碗）" class="photo-item" width="1800" height="1348" loading="lazy">
   </div>
 </div>
 
@@ -42,9 +42,9 @@ image: "/assets/images/slide/slide01.jpg"
 
 <div class="row my-3 g-2 text-center">
   <div class="col-md-6">
-    <img src="{{ '/assets/images/お茶の種類1.jpg' | relative_url }}" alt="基本的なお茶（玉露、煎茶）" class="photo-item">
+    <img src="{{ '/assets/images/お茶の種類1.jpg' | relative_url }}" alt="基本的なお茶（玉露、煎茶）" class="photo-item" width="1852" height="1036" loading="lazy">
   </div>
   <div class="col-md-6">
-    <img src="{{ '/assets/images/お茶の種類2.jpg' | relative_url }}" alt="四季折々のお茶（桜茶、冷茶、菊茶、大福茶）" class="photo-item">
+    <img src="{{ '/assets/images/お茶の種類2.jpg' | relative_url }}" alt="四季折々のお茶（桜茶、冷茶、菊茶、大福茶）" class="photo-item" width="1856" height="1028" loading="lazy">
   </div>
 </div>
