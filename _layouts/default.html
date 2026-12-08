@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% comment %} ?v= はビルドした時刻。公開した直後に、ブラウザに残った古い CSS で新しいページが崩れるのを防ぐ {% endcomment %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | absolute_url }}">
   {% comment %} トップは団体名だけだと短すぎる（Bing の指摘）ので「トップページ」を付ける {% endcomment %}
   <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% elsif page.url == "/" %}{{ site.title }} | トップページ{% else %}{{ site.title }}{% endif %}</title>
