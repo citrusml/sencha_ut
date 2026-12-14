@@ -34,7 +34,7 @@ organization:
   description: 東京大学薫風流煎茶同好会は、東京大学を中心に活動する煎茶道のインカレサークルです。急須で茶葉から日本茶を淹れる煎茶道を、薫風流の先生のご指導のもとで学び、玉露や四季折々のお茶を楽しみながらお稽古に励んでいます。
   founding_date: ""   # 設立年（例: "2010"）
   location: ""        # 活動場所（例: 東京大学〇〇キャンパス）
-# 新歓情報と見学フォーム。年度が替わったら更新する（README の「年度が替わったら直すところ」）
+# 新歓情報と見学フォーム。年度が替わったら更新する（docs/1-handover.md の「年度が替わったら直すところ」）
 recruitment:
   title: "新歓情報（26年度）"
   summary: "学年を問わず、新入会員を歓迎しております！"
@@ -45,6 +45,7 @@ formurl: "https://forms.gle/eUJz89aFUpFzQWmS8"
 exclude:
   - README.md
   - CLAUDE.md
+  - docs/
   - tools/
 plugins:
   - jekyll-feed
