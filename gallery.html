@@ -33,7 +33,8 @@ image: "/assets/images/slide/slide01.jpg"
 
   <div class="mt-5 text-center">
     <button type="button" id="prev-page" class="pagination-btn">❮ 前</button>
-    <span id="page-indicator" class="mx-3">1</span>
+    {% comment %} role="status" は、ページが変わったことを読み上げソフトに伝えるため。「ページ」は読み上げだけに出る {% endcomment %}
+    <span class="mx-3" role="status"><span class="visually-hidden">ページ </span><span id="page-indicator">1</span></span>
     <button type="button" id="next-page" class="pagination-btn">後 ❯</button>
   </div>
 </div>
