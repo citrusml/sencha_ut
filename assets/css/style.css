@@ -156,7 +156,7 @@ h3 {
 @media (max-width: 575.98px) {
   .navbar-brand {
     font-size: 1.3rem;
-    max-width: calc(100% - 65px);
+    max-width: calc(100% - 60px);
     overflow: hidden;
     text-overflow: ellipsis;
     display: flex;
