@@ -28,7 +28,7 @@
 
 全部緑なのに記事が出ないときは、記事の `date` が未来になっていないかを見ます。未来の日付の記事は、その日を過ぎてからもう一度公開するまで出ません（予約投稿のしくみはありません）。何も変えずに公開し直すには、「Actions」タブ → 「Build and deploy site」 → 「Run workflow」を押します。
 
-フッターの年（© 2026）も、公開した時点の年が入ります。年が明けたら、同じ「Run workflow」で更新できます。
+フッターの「©」のあとの年も、公開した時点の年が入ります。年が明けたら、同じ「Run workflow」で更新できます。
 
 ## 3. 公開を元に戻す
 
@@ -44,14 +44,48 @@ git revert -m 1 マージコミットのID
 
 | もの | 指定している場所 | 更新のしかた |
 |---|---|---|
-| Jekyll とプラグイン | `Gemfile`、`Gemfile.lock` | `bundle update` → ビルドと見た目を確かめる → `Gemfile.lock` に Windows 用と Linux 用の両方が残っていることを確かめる |
+| Jekyll とプラグイン | `Gemfile`、`Gemfile.lock` | 下の「Jekyll とプラグインの上げ方」 |
 | Ruby | `.github/workflows/jekyll.yml` の `ruby-version` | 手元の Ruby と同じ系列にそろえる |
 | GitHub Actions の部品 | 同じファイルの `uses:` の行（`@v7` などの番号） | 番号を上げる |
 | Bootstrap | `_layouts/default.html` の CSS と JS の2行 | 版の番号と `integrity` の値を一緒に差し替える（値は Bootstrap の公式サイトに載っている） |
 | Google Fonts | `_layouts/default.html` | 書体を変えるときだけ |
 | ImageMagick（GitHub 上） | `.github/workflows/jekyll.yml` の「Install ImageMagick」 | 版は指定していない（公開のたびに Ubuntu の標準の版が入る）。縮小のしかたは `_plugins/thumbnail.rb` の `OPTIONS` |
 
-動いているあいだは、上げる必要はありません。上げるのは、Actions の実行結果に「deprecated」などの警告が出たとき、ビルドが通らなくなったとき、新しい機能が必要になったときです。行事の前（[第1部 4](1-handover.md#4-年間の予定)）は避けます。
+### いつ上げるか
+
+サイトが動いていても、部品は古いままにしません。部品に見つかった弱点（脆弱性）は、新しい版で直されるからです。
+
+- **年に1回、1〜2月に、サイトを直す担当者が Jekyll とプラグインを上げる。** ドメインの更新を確かめる時期（[第1部 4](1-handover.md#4-年間の予定)）と同じにして、新歓で人が来る前に済ませます。
+- **部品の脆弱性が知らされたときは、時期を待たずに上げる。** GitHub からの知らせや、部品の公式サイトのお知らせなどで知ったときです。
+- そのほか、Actions の実行結果に「deprecated」などの警告が出たとき、ビルドが通らなくなったとき、新しい機能が必要になったときにも上げます。
+
+脆弱性への対応を除いて、行事の前（[第1部 4](1-handover.md#4-年間の予定)）は避けます。
+
+### Jekyll とプラグインの上げ方
+
+`Gemfile` は書き換えず、`Gemfile.lock` だけを変えます。上げる前と後でサイトを組み立てて、出来上がりを比べます。
+
+1. 最新の main からブランチを作る（README の「変更から公開まで」の 1）。
+2. 上げる前のサイトを組み立てる。
+   ```bash
+   bundle exec jekyll build -d ../site-before
+   ```
+3. 部品を上げる。
+   ```bash
+   bundle update
+   ```
+4. `git status` で、変わったのが `Gemfile.lock` だけであることを確かめる。`bundle lock --add-platform x86_64-linux` を行い、`Gemfile.lock` の `PLATFORMS` に `x64-mingw-ucrt` と `x86_64-linux` の両方が残っていることも確かめる。
+5. 上げた後のサイトを組み立てて、比べる。
+   ```bash
+   bundle exec jekyll build -d ../site-after
+   ```
+   ```bash
+   git diff --no-index --stat -I 'style\.css[?]v=' -I '<updated>' ../site-before ../site-after
+   ```
+   組み立てた時刻の入る行（CSS の URL の番号、`feed.xml` の更新時刻）は比べずに飛ばします。何も表示されなければ、出来上がりは変わっていません。差が出たら、その中身を見て、意図しない変化でないかを確かめます。
+6. README の「変更から公開まで」の 4 から先と同じように、プルリクエストを作って公開する。
+
+この手順の「年に1回、1〜2月」は、引き継ぐ人の負担が小さくなるように決めた目安です。会の都合に合わせて変えてかまいません。
 
 ## 5. AI（Claude Code）に作業を頼む場合
 

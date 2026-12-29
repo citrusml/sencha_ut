@@ -15,7 +15,7 @@
 
 ## 1. 現在の設定
 
-2026-12-14 に確かめた値です。設定を変えたら、ここも直します。
+2026-12-29 に確かめた値です。設定を変えたら、ここも直します。
 
 **ドメイン**
 
@@ -104,7 +104,7 @@ URL の形は `_config.yml` の `permalink` の1行で決まっています。
 
 ## 4. 進行中と予定
 
-2026-12-14 時点の一覧です。終わったものは消し、新しく決まったものを足します。
+2026-12-29 時点の一覧です。終わったものは消し、新しく決まったものを足します。
 
 **見届けること**（2026-12-07 の URL の変更のあと）
 
@@ -252,5 +252,5 @@ Claude Code がプレビューを起動するには、リポジトリの `.claud
 - 米国の大学の役員交代ガイド（[Ohio University](https://www.ohio.edu/engagement/resources/officer-transition-guide)、[DePaul University](https://dehub.depaul.edu/OSI/officer-transitions/) など）: アカウントのログイン情報を記録する、新役員が就任する前に実際に使えることを確かめる、前任と後任が重なる期間を作る。
 - 非営利団体のサイト担当交代の手引き（[Wired Impact](https://wiredimpact.com/blog/how-to-prepare-nonprofit-for-new-website-manager/)）: ドメインをはじめ外部のアカウントを一覧にする、個人のメールアドレスで登録しない、交代の準備を早く始める。
 - [Student Robotics の runbook](https://studentrobotics.org/runbook/volunteering/offboarding-checklist/): ボランティアが抜けるときに、その人が個人で管理しているものを洗い出すチェックリスト。
-- [18F の移行の教訓](https://18f.gsa.gov/2018/05/01/lessons-from-an-18f-product-transition): 引継ぎは最後の日の作業ではなく、数か月かけて行う。
+- [18F の移行の教訓](https://blog.18f.org/2018/05/01/lessons-from-an-18f-product-transition/): 引継ぎは最後の日の作業ではなく、数か月かけて行う。
 - ドメインの失効と廃止の危険（[JPRS](https://jprs.jp/tech/security/2025-01-21-danglingrecords.pdf) など）: 手放したドメインや残った DNS の設定は、第三者に使われることがある。
